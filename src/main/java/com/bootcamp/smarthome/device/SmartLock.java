@@ -1,5 +1,8 @@
 package com.bootcamp.smarthome.device;
 
+import com.bootcamp.smarthome.exception.HomeAutomationException;
+import com.bootcamp.smarthome.exception.InvalidCommandException;
+
 /**
  * A PIN-protected smart door lock.
  *
@@ -24,12 +27,17 @@ public class SmartLock extends Device {
     /**
      * Validates the supplied PIN against the stored PIN.
      */
-    public void validatePin(String pin) {
+    public void validatePin(String pin) throws InvalidCommandException {
+        if (pin == null) {
+            String reason = ("INVALID INPUT: No PIN entered for " + getName() + ".");
+            throw new InvalidCommandException(getDeviceId(), reason, "PIN must not be blank");
+        }
         if (pin.equals(storedPin)) {
             isLocked = false;
             System.out.println(getName() + " unlocked successfully.");
         } else {
-            System.out.println("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
+            String reason = ("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
+            throw new InvalidCommandException(getDeviceId(), reason, "validate Pin against the stored PIN");
         }
     }
 
@@ -39,7 +47,7 @@ public class SmartLock extends Device {
     }
 
     @Override
-    public void executeCommand(String command) {
+    public void executeCommand (String command) throws HomeAutomationException {
         if (command.startsWith("UNLOCK")) {
             String[] parts = command.split(" ");
             String pin = (parts.length > 1) ? parts[1] : null;
