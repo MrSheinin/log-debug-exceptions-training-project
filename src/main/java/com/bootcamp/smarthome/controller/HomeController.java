@@ -3,17 +3,19 @@ package com.bootcamp.smarthome.controller;
 import com.bootcamp.smarthome.device.Device;
 import com.bootcamp.smarthome.exception.DeviceNotFoundException;
 import com.bootcamp.smarthome.exception.HomeAutomationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 /**
  * Central hub that manages all registered smart devices.
- *
  * Devices are stored in a fixed-size array (maximum {@value #MAX_DEVICES}).
  * The controller routes commands to devices by their ID.
  */
 public class HomeController {
 
     public static final int MAX_DEVICES = 8;
-
+    private static final Logger logger = LoggerFactory.getLogger(HomeController.class);
     private final Device[] devices = new Device[MAX_DEVICES];
     private int deviceCount = 0;
 
@@ -36,7 +38,7 @@ public class HomeController {
         }
         devices[deviceCount] = device;
         deviceCount++;
-        System.out.println("Device registered: " + device);
+        logger.info("Device registered: {}", device);
     }
 
     // -------------------------------------------------------------------------
@@ -45,7 +47,6 @@ public class HomeController {
 
     /**
      * Finds a registered device by its ID.
-     *
      * Returns {@code null} when no matching device is found.
      */
     public Device findDevice(String deviceId) throws DeviceNotFoundException {
@@ -68,7 +69,6 @@ public class HomeController {
     /**
      * Parses {@code fullCommand}, resolves the target device, and delegates
      * execution to {@link Device#executeCommand(String)}.
-     *
      * Full command format: {@code "DEVICE_ID ACTION [VALUE]"}
      * Example: {@code "LIGHT_01 SET_BRIGHTNESS 75"}
      *
@@ -81,12 +81,12 @@ public class HomeController {
             Device device = findDevice(deviceId);
 
             if (device == null) {
-                System.out.println("Device not found: " + deviceId);
+                logger.warn("Device not found: {}", deviceId);
                 return;
             }
 
             if (!device.isOnline()) {
-                System.out.println("WARNING: Device '" + deviceId + "' is offline — command skipped.");
+                logger.warn("WARNING: Device '{}' is offline — command skipped.", deviceId);
                 return;
 
             }
@@ -94,7 +94,7 @@ public class HomeController {
         } catch (HomeAutomationException e){
             throw new HomeAutomationException("Command '" + fullCommand + "' failed for device '" + deviceId + "'", e.getCause());
         } finally {
-            System.out.println("Command processing ended for device: id=" + deviceId);
+            logger.info("Command processing ended for device: id={}", deviceId);
         }
     }
 

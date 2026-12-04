@@ -2,6 +2,8 @@ package com.bootcamp.smarthome.device;
 
 import com.bootcamp.smarthome.exception.HomeAutomationException;
 import com.bootcamp.smarthome.exception.InvalidCommandException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A PIN-protected smart door lock.
@@ -11,6 +13,7 @@ import com.bootcamp.smarthome.exception.InvalidCommandException;
  */
 public class SmartLock extends Device {
 
+    private static final Logger log = LoggerFactory.getLogger(SmartLock.class);
     private boolean isLocked;
     private final String storedPin;
 
@@ -34,7 +37,7 @@ public class SmartLock extends Device {
         }
         if (pin.equals(storedPin)) {
             isLocked = false;
-            System.out.println(getName() + " unlocked successfully.");
+            log.info("{} unlocked successfully.", getName());
         } else {
             String reason = ("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
             throw new InvalidCommandException(getDeviceId(), reason, "validate Pin against the stored PIN");
@@ -43,7 +46,7 @@ public class SmartLock extends Device {
 
     public void lock() {
         isLocked = true;
-        System.out.println(getName() + " locked.");
+        log.info("{} locked.", getName());
     }
 
     @Override
@@ -59,7 +62,7 @@ public class SmartLock extends Device {
         } else if (command.equals("TURN_OFF")) {
             turnOff();
         } else {
-            System.out.println("Unknown command for SmartLock '" + getName() + "': " + command);
+            log.warn("Unknown command for SmartLock '{}': {}", getName(), command);
         }
     }
 

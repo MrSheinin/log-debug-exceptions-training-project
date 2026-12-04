@@ -1,6 +1,8 @@
 package com.bootcamp.smarthome.device;
 
 import com.bootcamp.smarthome.exception.HomeAutomationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Abstract base class representing a smart home device.
@@ -13,6 +15,7 @@ import com.bootcamp.smarthome.exception.HomeAutomationException;
  */
 public abstract class Device {
 
+    private static final Logger log = LoggerFactory.getLogger(Device.class);
     private final String deviceId;
     private final String name;
     private boolean isOnline;
@@ -47,12 +50,12 @@ public abstract class Device {
 
     public void turnOn() {
         isOn = true;
-        System.out.println(name + " turned ON.");
+        log.info("{} turned ON.", name);
     }
 
     public void turnOff() {
         isOn = false;
-        System.out.println(name + " turned OFF.");
+        log.info("{} turned OFF.", name);
     }
 
     // -------------------------------------------------------------------------

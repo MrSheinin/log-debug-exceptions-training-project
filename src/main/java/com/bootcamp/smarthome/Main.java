@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Entry point for the Smart Home Controller demo.
- *
  * Registers several smart devices, then runs a series of scenarios that
  * exercise normal operation as well as edge cases and error conditions.
  */

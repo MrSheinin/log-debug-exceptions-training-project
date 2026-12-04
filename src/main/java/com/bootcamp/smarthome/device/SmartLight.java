@@ -2,6 +2,8 @@ package com.bootcamp.smarthome.device;
 
 import com.bootcamp.smarthome.exception.HomeAutomationException;
 import com.bootcamp.smarthome.exception.InvalidValueException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A dimmable smart light bulb.
@@ -11,6 +13,7 @@ import com.bootcamp.smarthome.exception.InvalidValueException;
  */
 public class SmartLight extends Device {
 
+    private static final Logger log = LoggerFactory.getLogger(SmartLight.class);
     /** Brightness level. Valid range: 0–100 inclusive. */
     private int brightness;
 
@@ -33,7 +36,7 @@ public class SmartLight extends Device {
             throw new InvalidValueException("level", level, "0-100");
         }
         this.brightness = level;
-        System.out.println(getName() + " brightness set to " + level + "%");
+        log.info("{} brightness set to {}%", getName(), level);
     }
 
     @Override
@@ -47,7 +50,7 @@ public class SmartLight extends Device {
         } else if (command.equals("TURN_OFF")) {
             turnOff();
         } else {
-            System.out.println("Unknown command for SmartLight '" + getName() + "': " + command);
+            log.warn("Unknown command for SmartLight '{}': {}", getName(), command);
         }
     }
 
