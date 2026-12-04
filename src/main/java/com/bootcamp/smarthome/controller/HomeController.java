@@ -2,6 +2,7 @@ package com.bootcamp.smarthome.controller;
 
 import com.bootcamp.smarthome.device.Device;
 import com.bootcamp.smarthome.exception.DeviceNotFoundException;
+import com.bootcamp.smarthome.exception.DeviceOfflineException;
 import com.bootcamp.smarthome.exception.HomeAutomationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -87,8 +88,7 @@ public class HomeController {
 
             if (!device.isOnline()) {
                 logger.warn("WARNING: Device '{}' is offline — command skipped.", deviceId);
-                return;
-
+                throw new DeviceOfflineException(deviceId);
             }
             device.executeCommand(command);
         } catch (HomeAutomationException e){
