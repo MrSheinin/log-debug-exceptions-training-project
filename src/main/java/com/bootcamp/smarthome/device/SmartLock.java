@@ -62,7 +62,7 @@ public class SmartLock extends Device {
         } else if (command.equals("TURN_OFF")) {
             turnOff();
         } else {
-            log.warn("Unknown command for SmartLock '{}': {}", getName(), command);
+            log.error("Unknown command for SmartLock '{}': {}", getName(), command);
         }
     }
 
