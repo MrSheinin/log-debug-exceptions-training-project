@@ -74,7 +74,7 @@ public class Main {
             try {
                 controller.sendCommand("LOCK_02 UNLOCK");
             } catch (HomeAutomationException e){
-                System.out.println(e.getMessage());
+                System.out.println(e.getMessage() + e.getCause());
             }
 
             System.out.println("\n=== Scenario 7: Find non-existent device ===");

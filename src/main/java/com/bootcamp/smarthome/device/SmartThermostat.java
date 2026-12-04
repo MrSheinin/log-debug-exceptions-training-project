@@ -35,7 +35,7 @@ public class SmartThermostat extends Device {
             throw new InvalidValueException("temp", temp, "10.0 - 35.0");
         }
         this.temperature = temp;
-        log.warn("{} temperature set to {} °C", getName(), temp);
+        log.info("{} temperature set to {} °C", getName(), temp);
     }
 
     @Override
